@@ -10,9 +10,12 @@ local REGIONS = {
 }
 
 -- Each site's character page, in the order the dialog lists them. {region} and {ruleset} take the site's own
--- slug, {name} and {surname} the encoded name parts. A site with a regions table covers only those; a site with
--- a rulesets table needs the player's ruleset. Every site matches names in any case, checked in Chrome on
--- 2026-11-24 with characters on each ruleset in the US, EU, Korea and Taiwan.
+-- slug, {name} and {surname} the encoded name parts in lower case, {Name} and {Surname} as the game spells them. A
+-- site with a regions table covers only those; a site with a rulesets table needs the player's ruleset. The first
+-- five match names in any case, checked in Chrome on 2026-11-24 with characters on each ruleset in the US, EU,
+-- Korea and Taiwan. Check PvP matches names only as the game spells them and puts the surname first, checked in
+-- Chrome on 2026-11-28 with characters in all four regions, Hangul and Hanzi names among them. Forever names are
+-- unique per region, so its links need no ruleset.
 ns.SITES = {
     {
         name = "Armory",
@@ -43,6 +46,11 @@ ns.SITES = {
         help = "Gear score and leaderboard ranks, for characters it has scanned.",
         url = "https://www.aotc.gg/forever/character/{region}/{name}-{surname}",
     },
+    {
+        name = "Check PvP",
+        help = "PvP record: honorable kills, battleground stats and PvP rankings.",
+        url = "https://forever.check-pvp.fr/{region}/{Surname}/{Name}",
+    },
 }
 
 -- The ruleset of the player's own world, which every player in it shares. Hardcore has no page on these sites.
@@ -58,10 +66,10 @@ function ns.Ruleset()
     return pvp and "pvp" or "normal"
 end
 
--- The sites match names in any case, so lower() only folds ASCII. Every other byte is percent-encoded, so
--- Cyrillic, Hangul and Hanzi names give a valid URL.
-local function slug(namePart)
-    return (namePart:lower():gsub("[^%w]", function(char)
+-- Every byte but an ASCII letter or digit is percent-encoded, so Cyrillic, Hangul and Hanzi names give a valid
+-- URL. lower() only folds ASCII.
+local function encode(namePart)
+    return (namePart:gsub("[^%w]", function(char)
         return ("%%%02X"):format(char:byte())
     end))
 end
@@ -74,7 +82,10 @@ function ns.Links(name, surname, ruleset)
         return nil
     end
     local regionName = GetCurrentRegionName()
-    local values = { name = slug(name), surname = slug(surname) }
+    local values = {
+        name = encode(name:lower()), surname = encode(surname:lower()),
+        Name = encode(name), Surname = encode(surname),
+    }
     local links = {}
     for _, site in ipairs(ns.SITES) do
         values.region = (site.regions or REGIONS)[regionName]

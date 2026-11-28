@@ -6,7 +6,7 @@ Check any player's gear, logs and rankings from one right-click, without typing 
 
 - **Right-click** a player
 - **Pick** PlayerCheck
-- **Copy** their Blizzard armory, Raider.IO, Warcraft Logs, Armory WoW Forever or aotc.gg link
+- **Copy** their Blizzard armory, Raider.IO, Warcraft Logs, Armory WoW Forever, aotc.gg or Check PvP link
 
 ## Why use it
 
@@ -38,4 +38,4 @@ Check any player's gear, logs and rankings from one right-click, without typing 
 - The Blizzard armory lists characters from level 10
 - Warcraft Logs lists only characters seen in an uploaded log, and aotc.gg only characters it has scanned
 - Armory WoW Forever covers the Americas and Europe
-- A Battle.net friend's menu shows only the armory and aotc.gg, since the friend list doesn't say which ruleset they play on
+- A Battle.net friend's menu shows only the armory, aotc.gg and Check PvP, since the friend list doesn't say which ruleset they play on
