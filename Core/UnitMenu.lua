@@ -1,6 +1,8 @@
 local _, ns = ...
 
 local ENTRY_HELP = "Shows links to %s's gear, logs and rankings, ready to copy into your browser."
+local NAME_HIDDEN = "Player names are hidden from addons in battlegrounds, dungeons and raids. "
+    .. "The links are back once you leave."
 
 -- Every unit menu Forever opens on a player: "MENU_UNIT_" plus the name UnitPopup_OpenMenu receives.
 local MENU_TAGS = {
@@ -86,24 +88,44 @@ end
 -- the entry goes right under it.
 local FIRST_ENTRY = 2
 
--- A name under identity restriction is a secret value, and any string operation on it throws, so the
--- read runs in pcall. canaccessvalue cannot guard it: it rejects secrets from tainted callers.
-local function entryFrom(readPlayer)
-    return function(_, root, context)
-        local ok, displayName, links = pcall(readPlayer, context)
-        if not ok or not links then
-            return
-        end
-        -- Deferred so the menu closes before the dialog takes keyboard focus.
-        local button = MenuUtil.CreateButton(ns.title, function()
-            C_Timer.After(0, function()
-                ns.ShowCopyDialog(displayName, links)
-            end)
-        end)
+-- The entry: enabled with the player's links, or greyed when the name is hidden.
+local function createEntry(ok, displayName, links)
+    -- Inside battlegrounds, dungeons and raids a name is a secret value (for listings SecretInChatMessagingLockdown),
+    -- and any string operation on it throws, so the read runs in pcall and a throw means the name is hidden. The
+    -- entry then stays, greyed, and says why in a red line, as the dungeon finder greys a dungeon
+    -- (LFDFrame.lua:410-415). canaccessvalue cannot guard the read: it rejects secrets from tainted callers.
+    if not ok then
+        local button = MenuUtil.CreateButton(ns.title)
+        button:SetEnabled(false)
         button:SetTooltip(function(tooltip)
             GameTooltip_SetTitle(tooltip, ns.title)
-            GameTooltip_AddNormalLine(tooltip, ENTRY_HELP:format(displayName))
+            GameTooltip_AddNormalLine(tooltip, ENTRY_HELP:format("this player"))
+            GameTooltip_AddErrorLine(tooltip, NAME_HIDDEN)
         end)
+        return button
+    end
+    if not links then
+        return nil
+    end
+    -- Deferred so the menu closes before the dialog takes keyboard focus.
+    local button = MenuUtil.CreateButton(ns.title, function()
+        C_Timer.After(0, function()
+            ns.ShowCopyDialog(displayName, links)
+        end)
+    end)
+    button:SetTooltip(function(tooltip)
+        GameTooltip_SetTitle(tooltip, ns.title)
+        GameTooltip_AddNormalLine(tooltip, ENTRY_HELP:format(displayName))
+    end)
+    return button
+end
+
+local function entryFrom(readPlayer)
+    return function(_, root, context)
+        local button = createEntry(pcall(readPlayer, context))
+        if not button then
+            return
+        end
 
         -- Insert is the description's own method that CreateButton appends with (Menu.lua:427), here given
         -- the index under the name. Menu.PopulateDescription runs this after Blizzard's generator, so the
