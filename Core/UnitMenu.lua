@@ -61,6 +61,27 @@ local function readBNetPlayer(context)
     return linksFor(game.characterName, surname)
 end
 
+-- A Group Finder listing's menu is its leader's. Listings come from the player's own world, so the leader
+-- shares the player's ruleset.
+local function readListingLeader(context)
+    local info = C_LFGList.GetSearchResultInfo(context.resultID)
+    return linksFor(info and info.leaderName, nil, ns.Ruleset())
+end
+
+-- The listing under the cursor, which a right-click on it has just opened a menu for. Delisted listings and the
+-- player's own open none (Blizzard_LFGVanilla_Browse.lua:521-531).
+local function listingUnderCursor()
+    local browse = LFGBrowseFrame
+    if not browse or not browse:IsVisible() then
+        return nil
+    end
+    for _, entry in browse.ScrollBox:EnumerateFrames() do
+        if entry.resultID and entry:IsMouseOver() then
+            return entry.resultID
+        end
+    end
+end
+
 -- Blizzard's unit menus open with the player's name as their first element (UnitPopupShared.lua:112), so
 -- the entry goes right under it.
 local FIRST_ENTRY = 2
@@ -96,9 +117,20 @@ local function entryFrom(readPlayer)
     end
 end
 
--- Group Finder listings get no entry: Blizzard_LFGVanilla_Browse.lua builds that menu without a tag.
 local addUnitEntry = entryFrom(readUnitPlayer)
 for _, tag in ipairs(MENU_TAGS) do
     Menu.ModifyMenu(tag, addUnitEntry)
 end
 Menu.ModifyMenu("MENU_UNIT_BN_FRIEND", entryFrom(readBNetPlayer))
+
+-- A Group Finder listing's menu has no tag (Blizzard_LFGVanilla_Browse.lua:1014), so ModifyMenu cannot reach it.
+-- Every context menu is filled by Menu.PopulateDescription right before it opens (MenuUtil.lua:159), so a secure
+-- hook adds the entry to the one filled for the listing under the cursor. Dropdowns refill their menus through
+-- the same call (DropdownButton.lua:252) and are skipped.
+local addListingEntry = entryFrom(readListingLeader)
+hooksecurefunc(Menu, "PopulateDescription", function(_, ownerRegion, description)
+    local resultID = listingUnderCursor()
+    if resultID and not IsDropdownButtonIntrinsic(ownerRegion) then
+        addListingEntry(ownerRegion, description, { resultID = resultID })
+    end
+end)
