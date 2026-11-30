@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.5.0](https://github.com/miyankooo/PlayerCheck/compare/v1.4.0...v1.5.0) (2026-11-30)
+
+
+### Features
+
+* Group Finder listings get the PlayerCheck entry in their right-click menu ([b35f03d](https://github.com/miyankooo/PlayerCheck/commit/b35f03db80a8a7b7d9683c74035a55661f537a88))
+* In battlegrounds, dungeons and raids the entry stays greyed and says that Forever hides player names there ([fbfb9d6](https://github.com/miyankooo/PlayerCheck/commit/fbfb9d648d6788e48c0cba698edb0d5862a0fdeb))
+* The PlayerCheck window adds the player's Check PvP page ([5172e70](https://github.com/miyankooo/PlayerCheck/commit/5172e70bcc4e59ff8faaf03f929372a47ced65cd))
+* The right-click entry is now named Player Check ([0fd14f8](https://github.com/miyankooo/PlayerCheck/commit/0fd14f887f85726920bbead9694976d64a213aba))
+
 ## [1.4.0](https://github.com/miyankooo/PlayerCheck/compare/v1.3.0...v1.4.0) (2026-11-27)
 
 
