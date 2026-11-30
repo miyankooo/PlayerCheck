@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/miyankooo/PlayerCheck/compare/v1.5.0...v1.6.0) (2026-11-30)
+
+
+### Features
+
+* /pc with a name and surname opens the links for any player you type ([8aea024](https://github.com/miyankooo/PlayerCheck/commit/8aea024df7ad1a429a4c78057e2115a13ee27fbe))
+
 ## [1.5.0](https://github.com/miyankooo/PlayerCheck/compare/v1.4.0...v1.5.0) (2026-11-30)
 
 
