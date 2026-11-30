@@ -31,7 +31,8 @@ Check any player's gear, logs and rankings from one right-click, without typing 
 
 ## Commands
 
-`/pc intro` and `/pc help`
+- `/pc Name Surname` opens the links for any player you type, such as a name from Discord
+- `/pc intro` and `/pc help`
 
 ## Good to know
 

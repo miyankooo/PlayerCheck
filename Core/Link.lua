@@ -96,3 +96,20 @@ function ns.Links(name, surname, ruleset)
     end
     return links[1] and links or nil
 end
+
+-- Unit menus pass the name and surname apart. Chat, rosters, the scoreboard and /pc pass one joined name,
+-- "First Surname" or the link form "First-Surname". Names hold no spaces or hyphens, so the first two
+-- parts are the name and surname, and anything after them is dropped.
+function ns.PlayerLinks(name, surname, ruleset)
+    if not name then
+        return nil
+    end
+    local first, second = name:match("^([^%s%-]+)[%s%-]+([^%s%-]+)")
+    if first then
+        name, surname = first, second
+    end
+    local links = ns.Links(name, surname, ruleset)
+    if links then
+        return NameUtil.GetFullNameWithoutRealm(name, surname), links
+    end
+end

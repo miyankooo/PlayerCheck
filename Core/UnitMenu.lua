@@ -25,23 +25,6 @@ local MENU_TAGS = {
     "MENU_UNIT_RECENT_ALLY_OFFLINE",
 }
 
--- Unit menus pass the name and surname apart. Chat, rosters and the scoreboard pass one joined name,
--- "First Surname" or the link form "First-Surname". Names hold no spaces or hyphens, so the first two
--- parts are the name and surname, and anything after them is dropped.
-local function linksFor(name, surname, ruleset)
-    if not name then
-        return nil
-    end
-    local first, second = name:match("^([^%s%-]+)[%s%-]+([^%s%-]+)")
-    if first then
-        name, surname = first, second
-    end
-    local links = ns.Links(name, surname, ruleset)
-    if links then
-        return NameUtil.GetFullNameWithoutRealm(name, surname), links
-    end
-end
-
 -- An NPC, such as a focused one, has no armory page. Every other menu shows a player from the player's own
 -- world, so they share the player's ruleset.
 local function readUnitPlayer(context)
@@ -49,7 +32,7 @@ local function readUnitPlayer(context)
     if unit and UnitExists(unit) and not UnitIsPlayer(unit) then
         return nil
     end
-    return linksFor(context.name, context.surname, ns.Ruleset())
+    return ns.PlayerLinks(context.name, context.surname, ns.Ruleset())
 end
 
 -- A Battle.net friend's menu carries the account, so the links need the WoW character they play in this
@@ -62,14 +45,14 @@ local function readBNetPlayer(context)
         return nil
     end
     local surname = game.playerGuid and select(7, GetPlayerInfoByGUID(game.playerGuid))
-    return linksFor(game.characterName, surname)
+    return ns.PlayerLinks(game.characterName, surname)
 end
 
 -- A Group Finder listing's menu is its leader's. Listings come from the player's own world, so the leader
 -- shares the player's ruleset.
 local function readListingLeader(context)
     local info = C_LFGList.GetSearchResultInfo(context.resultID)
-    return linksFor(info and info.leaderName, nil, ns.Ruleset())
+    return ns.PlayerLinks(info and info.leaderName, nil, ns.Ruleset())
 end
 
 -- The listing under the cursor, which a right-click on it has just opened a menu for. Delisted listings and the
