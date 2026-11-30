@@ -1,6 +1,8 @@
 local _, ns = ...
 
 local ENTRY_HELP = "Shows links to %s's gear, logs and rankings, ready to copy into your browser."
+-- The entry's label, the addon's name spelled as two words.
+local ENTRY_LABEL = "Player Check"
 local NAME_HIDDEN = "Player names are hidden from addons in battlegrounds, dungeons and raids. "
     .. "The links are back once you leave."
 
@@ -95,10 +97,10 @@ local function createEntry(ok, displayName, links)
     -- entry then stays, greyed, and says why in a red line, as the dungeon finder greys a dungeon
     -- (LFDFrame.lua:410-415). canaccessvalue cannot guard the read: it rejects secrets from tainted callers.
     if not ok then
-        local button = MenuUtil.CreateButton(ns.title)
+        local button = MenuUtil.CreateButton(ENTRY_LABEL)
         button:SetEnabled(false)
         button:SetTooltip(function(tooltip)
-            GameTooltip_SetTitle(tooltip, ns.title)
+            GameTooltip_SetTitle(tooltip, ENTRY_LABEL)
             GameTooltip_AddNormalLine(tooltip, ENTRY_HELP:format("this player"))
             GameTooltip_AddErrorLine(tooltip, NAME_HIDDEN)
         end)
@@ -108,13 +110,13 @@ local function createEntry(ok, displayName, links)
         return nil
     end
     -- Deferred so the menu closes before the dialog takes keyboard focus.
-    local button = MenuUtil.CreateButton(ns.title, function()
+    local button = MenuUtil.CreateButton(ENTRY_LABEL, function()
         C_Timer.After(0, function()
             ns.ShowCopyDialog(displayName, links)
         end)
     end)
     button:SetTooltip(function(tooltip)
-        GameTooltip_SetTitle(tooltip, ns.title)
+        GameTooltip_SetTitle(tooltip, ENTRY_LABEL)
         GameTooltip_AddNormalLine(tooltip, ENTRY_HELP:format(displayName))
     end)
     return button
@@ -129,7 +131,7 @@ local function entryFrom(readPlayer)
 
         -- Insert is the description's own method that CreateButton appends with (Menu.lua:427), here given
         -- the index under the name. Menu.PopulateDescription runs this after Blizzard's generator, so the
-        -- name is already in place. The entry carries the addon's title, so it needs no title above it. A
+        -- name is already in place. The entry carries the addon's name, so it needs no title above it. A
         -- menu that already has a divider under the name, such as a recent ally's (hasMainTitleDivider,
         -- UnitPopupShared.lua:133), gets no second one.
         root:Insert(button, FIRST_ENTRY)

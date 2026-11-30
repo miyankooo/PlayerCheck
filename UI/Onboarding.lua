@@ -3,7 +3,7 @@ local addonName, ns = ...
 -- The addon has no window or settings page: its one surface is its entry on player menus. So the welcome
 -- line has no link; it says what the addon does, where to start and where the commands are. The help line
 -- opens with the same where-to-start sentence.
-local START = "Right-click a player's portrait or chat name and pick PlayerCheck."
+local START = "Right-click a player's portrait or chat name and pick Player Check."
 local WELCOME = "Shows links to any player's gear, logs and rankings, ready to copy into your browser. " .. START
     .. " Type /pc help for the commands."
 local HELP = START .. " Type /pc intro to see the welcome line again, or /pc help for this list."
