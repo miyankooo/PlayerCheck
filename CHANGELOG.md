@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/miyankooo/PlayerCheck/compare/v1.6.0...v1.6.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* In battlegrounds, dungeons and raids player menus open without errors, since PlayerCheck adds no entry there ([48def82](https://github.com/miyankooo/PlayerCheck/commit/48def824bacb80d6d9d763d3c6d8eda71b038826))
+
 ## [1.6.0](https://github.com/miyankooo/PlayerCheck/compare/v1.5.0...v1.6.0) (2026-11-30)
 
 
