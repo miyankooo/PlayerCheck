@@ -3,8 +3,6 @@ local _, ns = ...
 local ENTRY_HELP = "Shows links to %s's gear, logs and rankings, ready to copy into your browser."
 -- The entry's label, the addon's name spelled as two words.
 local ENTRY_LABEL = "Player Check"
-local NAME_HIDDEN = "Player names are hidden from addons in battlegrounds, dungeons and raids. "
-    .. "The links are back once you leave."
 
 -- Every unit menu Forever opens on a player: "MENU_UNIT_" plus the name UnitPopup_OpenMenu receives.
 local MENU_TAGS = {
@@ -73,22 +71,8 @@ end
 -- the entry goes right under it.
 local FIRST_ENTRY = 2
 
--- The entry: enabled with the player's links, or greyed when the name is hidden.
-local function createEntry(ok, displayName, links)
-    -- Inside battlegrounds, dungeons and raids a name is a secret value (for listings SecretInChatMessagingLockdown),
-    -- and any string operation on it throws, so the read runs in pcall and a throw means the name is hidden. The
-    -- entry then stays, greyed, and says why in a red line, as the dungeon finder greys a dungeon
-    -- (LFDFrame.lua:410-415). canaccessvalue cannot guard the read: it rejects secrets from tainted callers.
-    if not ok then
-        local button = MenuUtil.CreateButton(ENTRY_LABEL)
-        button:SetEnabled(false)
-        button:SetTooltip(function(tooltip)
-            GameTooltip_SetTitle(tooltip, ENTRY_LABEL)
-            GameTooltip_AddNormalLine(tooltip, ENTRY_HELP:format("this player"))
-            GameTooltip_AddErrorLine(tooltip, NAME_HIDDEN)
-        end)
-        return button
-    end
+-- The entry with the player's links, or nil when there are none.
+local function createEntry(displayName, links)
     if not links then
         return nil
     end
@@ -107,7 +91,15 @@ end
 
 local function entryFrom(readPlayer)
     return function(_, root, context)
-        local button = createEntry(pcall(readPlayer, context))
+        -- Inside battlegrounds, dungeons and raids a name is a secret value (for listings
+        -- SecretInChatMessagingLockdown), and any string operation on it throws, so the read runs in pcall and a
+        -- throw means the name is hidden. canaccessvalue cannot guard the read: it rejects secrets from tainted
+        -- callers. The menu then gets no entry at all, not even a greyed one: its title is that same secret name
+        -- (UnitPopupShared.lua:117-118, Blizzard_LFGVanilla_Browse.lua:1016), which makes every element's width
+        -- secret, and an element an addon adds runs the menu's layout tainted, where arithmetic on those widths
+        -- throws (FrameUtil.lua:223).
+        local ok, displayName, links = pcall(readPlayer, context)
+        local button = ok and createEntry(displayName, links)
         if not button then
             return
         end
