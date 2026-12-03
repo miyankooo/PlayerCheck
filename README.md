@@ -40,4 +40,4 @@ Check any player's gear, logs and rankings from one right-click, without typing 
 - Warcraft Logs lists only characters seen in an uploaded log, and aotc.gg only characters it has scanned
 - Armory WoW Forever covers the Americas and Europe
 - A Battle.net friend's menu shows only the armory, aotc.gg and Check PvP, since the friend list doesn't say which ruleset they play on
-- In battlegrounds, dungeons and raids the entry is greyed, since Forever hides player names from addons there
+- In battlegrounds, dungeons and raids the menus have no entry, since Forever hides player names from addons there
