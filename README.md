@@ -1,5 +1,3 @@
-<img src="https://raw.githubusercontent.com/miyankooo/PlayerCheck/main/.github/icon.png" width="64" height="64" alt="">
-
 # PlayerCheck
 
 Check any player's gear, logs and rankings from one right-click, without typing their name.
