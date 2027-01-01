@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.2](https://github.com/miyankooo/PlayerCheck/compare/v1.6.1...v1.6.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* wrapped text in the copy window has the same line spacing as elsewhere ([fecf2d0](https://github.com/miyankooo/PlayerCheck/commit/fecf2d08fe7fabe53493f42a996ef7e6765d48cb))
+
 ## [1.6.1](https://github.com/miyankooo/PlayerCheck/compare/v1.6.0...v1.6.1) (2026-12-03)
 
 
