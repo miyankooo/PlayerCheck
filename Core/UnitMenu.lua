@@ -81,6 +81,8 @@ local function createEntry(displayName, links)
         C_Timer.After(0, function()
             ns.ShowCopyDialog(displayName, links)
         end)
+        -- Close, because the default CloseAll reads this entry first and taints the list under the menu (Menu.lua:2325).
+        return MenuResponse.Close
     end)
     button:SetTooltip(function(tooltip)
         GameTooltip_SetTitle(tooltip, ENTRY_LABEL)
