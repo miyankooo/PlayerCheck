@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.3](https://github.com/miyankooo/PlayerCheck/compare/v1.6.2...v1.6.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* the Group Finder list no longer shows errors after you pick Player Check on a listing ([9482e38](https://github.com/miyankooo/PlayerCheck/commit/9482e38a92419d8fb706ea107792756c4a5d93ea))
+
 ## [1.6.2](https://github.com/miyankooo/PlayerCheck/compare/v1.6.1...v1.6.2) (2027-01-01)
 
 
